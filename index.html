@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم NPL المتطورة - القطاع المصرفي المصري</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    <!-- شاشة التحميل المتطورة -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-container">
+            <div class="brand-animation">
+                <div class="logo-placeholder">🏦</div>
+                <h2>لوحة تحكم NPL المتطورة</h2>
+                <p>القطاع المصرفي المصري 2024</p>
+            </div>
+            <div class="progress-ring">
+                <svg width="120" height="120">
+                    <circle cx="60" cy="60" r="52" class="progress-ring-background"/>
+                    <circle cx="60" cy="60" r="52" class="progress-ring-fill"/>
+                </svg>
+                <div class="progress-text">0%</div>
+            </div>
+            <div class="loading-stages">
+                <div class="stage active">جاري تحميل البيانات...</div>
+                <div class="stage">تهيئة المخططات...</div>
+                <div class="stage">إعداد واجهة المستخدم...</div>
+                <div class="stage">تحسين الأداء...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الرأسية الرئيسية -->
+    <header class="main-header glass-effect">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand-section">
+                    <div class="brand-icon">🏦</div>
+                    <div class="brand-text">
+                        <h1>لوحة تحكم القروض المتعثرة NPL المتطورة</h1>
+                        <p>القطاع المصرفي المصري - تحديث 2024</p>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <button class="btn btn--outline theme-toggle" id="themeToggle">
+                        <span class="theme-icon sun-icon">☀️</span>
+                        <span class="theme-icon moon-icon hidden">🌙</span>
+                        تغيير الوضع
+                    </button>
+                 
+                    <button class="btn btn--primary" id="refreshBtn">🔄 تحديث البيانات</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- الحاوية الرئيسية -->
+    <div class="container">
+        <main class="dashboard-content">
+            <!-- أداة اختيار الفئة -->
+            <section class="category-selector">
+                <div class="selector-card glass-effect">
+                    <h3>📊 اختيار فئة المقترضين</h3>
+                    <div class="category-toggle">
+                        <button class="category-btn active" data-category="all">الكل</button>
+                        <button class="category-btn" data-category="persons">👤 الأشخاص</button>
+                        <button class="category-btn" data-category="sme">🏢 الشركات الصغيرة</button>
+                        <button class="category-btn" data-category="corporates">🏭 الشركات الكبيرة</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- بطاقات المؤشرات الرئيسية -->
+            <section class="kpi-section">
+                <div class="kpi-grid">
+                    <!-- بطاقة نسبة NPL الحالية -->
+                    <div class="kpi-card glass-effect kpi-success">
+                        <div class="kpi-header">
+                            <div class="kpi-icon">📊</div>
+                            <div class="kpi-title">نسبة القروض المتعثرة</div>
+                            <button class="refresh-btn" data-target="currentNPL">🔄</button>
+                        </div>
+                        <div class="kpi-body">
+                            <div class="kpi-value">
+                                <span class="value" id="currentNPL">2.3</span>
+                                <span class="unit">%</span>
+                            </div>
+                            <div class="kpi-change positive">
+                                <span class="arrow">↓</span>
+                                <span>تحسن بـ 0.7% عن العام السابق</span>
+                            </div>
+                        </div>
+                        <div class="kpi-footer">
+                            <small>بنهاية ديسمبر 2024</small>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة إجمالي القروض -->
+                    <div class="kpi-card glass-effect kpi-primary">
+                        <div class="kpi-header">
+                            <div class="kpi-icon">💰</div>
+                            <div class="kpi-title">إجمالي القروض</div>
+                            <button class="refresh-btn" data-target="totalLoans">🔄</button>
+                        </div>
+                        <div class="kpi-body">
+                            <div class="kpi-value">
+                                <span class="value" id="totalLoans">3.3</span>
+                                <span class="unit">تريليون جنيه</span>
+                            </div>
+                            <div class="kpi-change positive">
+                                <span class="arrow">↑</span>
+                                <span>نمو 6.5% سنوياً</span>
+                            </div>
+                        </div>
+                        <div class="kpi-footer">
+                            <small>القطاع المصرفي المصري</small>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة مؤشر الصحة المصرفية -->
+                    <div class="kpi-card glass-effect kpi-info">
+                        <div class="kpi-header">
+                            <div class="kpi-icon">🏥</div>
+                            <div class="kpi-title">مؤشر الصحة المصرفية</div>
+                            <button class="refresh-btn" data-target="bankHealth">🔄</button>
+                        </div>
+                        <div class="kpi-body">
+                            <div class="kpi-value">
+                                <span class="value" id="bankHealth">87</span>
+                                <span class="unit">نقطة</span>
+                            </div>
+                            <div class="kpi-change positive">
+                                <span class="arrow">↑</span>
+                                <span>صحة ممتازة</span>
+                            </div>
+                        </div>
+                        <div class="kpi-footer">
+                            <small>من أصل 100 نقطة</small>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة التحسن الإجمالي -->
+                    <div class="kpi-card glass-effect kpi-warning">
+                        <div class="kpi-header">
+                            <div class="kpi-icon">📈</div>
+                            <div class="kpi-title">التحسن منذ 2020</div>
+                            <button class="refresh-btn" data-target="improvement">🔄</button>
+                        </div>
+                        <div class="kpi-body">
+                            <div class="kpi-value">
+                                <span class="value" id="improvement">1.7</span>
+                                <span class="unit">نقطة مئوية</span>
+                            </div>
+                            <div class="kpi-change positive">
+                                <span class="arrow">↓</span>
+                                <span>من 4.0% إلى 2.3%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-footer">
+                            <small>تحسن مستمر</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم Power BI المتطور -->
+            <section class="powerbi-section">
+                <div class="powerbi-card glass-effect">
+                    <div class="powerbi-header">
+                        <div class="powerbi-brand">
+                            <div class="powerbi-logo">📊</div>
+                            <div class="powerbi-title">
+                                <h3>تحليلات Power BI المتقدمة</h3>
+                                <p>مقارنة إجمالي القروض مع القروض المتعثرة على مدار 5 سنوات</p>
+                            </div>
+                        </div>
+                        <div class="powerbi-controls">
+                            <button class="btn btn--outline" id="sharePowerBIBtn">📤 مشاركة</button>
+                            <button class="btn btn--secondary" id="refreshPowerBIData">🔄 تحديث</button>
+                        </div>
+                    </div>
+                    <div class="powerbi-content">
+                        <div class="powerbi-chart-container" id="powerBIContainer" style="position: relative; height: 500px;">
+                            <canvas id="powerBIChart"></canvas>
+                        </div>
+                        <div class="powerbi-insights">
+                            <div class="insight-card">
+                                <div class="insight-icon">📈</div>
+                                <div class="insight-content">
+                                    <h4>نمو إجمالي القروض</h4>
+                                    <p>نمو مستمر من 2.5 إلى 3.3 تريليون جنيه، بمعدل نمو سنوي 6.8%</p>
+                                </div>
+                            </div>
+                            <div class="insight-card">
+                                <div class="insight-icon">📉</div>
+                                <div class="insight-content">
+                                    <h4>انخفاض القروض المتعثرة</h4>
+                                    <p>تحسن كبير من 100 إلى 76 مليار جنيه، انخفاض بنسبة 24%</p>
+                                </div>
+                            </div>
+                            <div class="insight-card">
+                                <div class="insight-icon">🎯</div>
+                                <div class="insight-content">
+                                    <h4>نسبة NPL المستهدفة</h4>
+                                    <p>تحقيق الهدف المطلوب بالوصول إلى 2.3% أقل من المستهدف العالمي 3%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم أسباب التعثر المحسن -->
+            <section class="default-reasons-section" id="reasonsSection">
+                <div class="reasons-card glass-effect">
+                    <div class="reasons-header">
+                        <h3>🎯 أسباب التعثر في القروض - تحليل تفصيلي</h3>
+                        <div class="header-controls">
+                          
+                            <button class="btn btn--secondary" id="refreshReasonsData">🔄 تحديث</button>
+                        </div>
+                    </div>
+                    <div class="reasons-chart-container">
+                        <div class="reasons-horizontal-bars">
+                            <div class="reason-bar-item">
+                                <div class="reason-info">
+                                    <span class="reason-emoji">📈</span>
+                                    <div class="reason-details">
+                                        <h4>التضخم</h4>
+                                        <p>الأوضاع الاقتصادية</p>
+                                    </div>
+                                </div>
+                                <div class="reason-value">35%</div>
+                                <div class="reason-bar-bg">
+                                    <div class="reason-bar-fill" data-percent="35" style="background-color: #1FB8CD;"></div>
+                                </div>
+                            </div>
+
+                            <div class="reason-bar-item">
+                                <div class="reason-info">
+                                    <span class="reason-emoji">👥</span>
+                                    <div class="reason-details">
+                                        <h4>البطالة</h4>
+                                        <p>انخفاض الدخل</p>
+                                    </div>
+                                </div>
+                                <div class="reason-value">25%</div>
+                                <div class="reason-bar-bg">
+                                    <div class="reason-bar-fill" data-percent="25" style="background-color: #FFC185;"></div>
+                                </div>
+                            </div>
+
+                            <div class="reason-bar-item">
+                                <div class="reason-info">
+                                    <span class="reason-emoji">💧</span>
+                                    <div class="reason-details">
+                                        <h4>السيولة</h4>
+                                        <p>ضعف إدارة التدفق النقدي</p>
+                                    </div>
+                                </div>
+                                <div class="reason-value">20%</div>
+                                <div class="reason-bar-bg">
+                                    <div class="reason-bar-fill" data-percent="20" style="background-color: #B4413C;"></div>
+                                </div>
+                            </div>
+
+                            <div class="reason-bar-item">
+                                <div class="reason-info">
+                                    <span class="reason-emoji">📊</span>
+                                    <div class="reason-details">
+                                        <h4>الفائدة</h4>
+                                        <p>ارتفاع أسعار الفائدة</p>
+                                    </div>
+                                </div>
+                                <div class="reason-value">15%</div>
+                                <div class="reason-bar-bg">
+                                    <div class="reason-bar-fill" data-percent="15" style="background-color: #ECEBD5;"></div>
+                                </div>
+                            </div>
+
+                            <div class="reason-bar-item">
+                                <div class="reason-info">
+                                    <span class="reason-emoji">🚨</span>
+                                    <div class="reason-details">
+                                        <h4>طوارئ</h4>
+                                        <p>أزمات شخصية</p>
+                                    </div>
+                                </div>
+                                <div class="reason-value">5%</div>
+                                <div class="reason-bar-bg">
+                                    <div class="reason-bar-fill" data-percent="5" style="background-color: #5D878F;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المخططات التفاعلية المحدثة -->
+            <section class="charts-section">
+                <div class="charts-grid">
+                    <!-- مخطط الاتجاه متعدد السلاسل -->
+                    <div class="chart-container glass-effect chart-full-width" id="multiTrendContainer" style="position: relative; height: 500px;">
+                        <div class="chart-header">
+                            <h3>📈 اتجاه NPL عبر 5 سنوات حسب الفئة</h3>
+                            <div class="chart-controls">
+                                <button class="btn btn--outline" id="shareMultiTrendBtn">📤 مشاركة</button>
+                                <button class="refresh-chart-btn" data-chart="multiTrend">🔄</button>
+                            </div>
+                        </div>
+                        <canvas id="multiTrendChart"></canvas>
+                    </div>
+
+
+                    <!-- مخطط توزيع المقترضين -->
+                    <div class="chart-container glass-effect chart-full-width" id="distributionContainer" style="position: relative; height: 400px;">
+                        <div class="chart-header">
+                            <h3>👥 توزيع القروض حسب النوع</h3>
+                            <div class="chart-controls">
+                                <button class="btn btn--outline" id="shareDistributionBtn">📤 مشاركة</button>
+                                <button class="refresh-chart-btn" data-chart="distribution">🔄</button>
+                            </div>
+                        </div>
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- جدول البيانات التفصيلي -->
+            <section class="data-table-section" id="dataTableSection">
+                <div class="table-card glass-effect">
+                    <div class="table-header">
+                        <h3>📋 بيانات تفصيلية - الأعوام الخمسة</h3>
+                        <div class="header-controls">
+                            <button class="btn btn--outline" id="shareTableBtn">📤 مشاركة</button>
+                            <button class="btn btn--secondary" id="refreshTableData">🔄 تحديث</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="dataTable">
+                            <thead>
+                                <tr>
+                                    <th>السنة</th>
+                                    <th>👤 الأشخاص</th>
+                                    <th>🏢 الشركات الصغيرة</th>
+                                    <th>🏭 الشركات الكبيرة</th>
+                                    <th>📊 المتوسط العام</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dataTableBody">
+                                <tr>
+                                    <td>2020</td>
+                                    <td>4.2%</td>
+                                    <td>1.2%</td>
+                                    <td>3.5%</td>
+                                    <td>4.0%</td>
+                                </tr>
+                                <tr>
+                                    <td>2021</td>
+                                    <td>3.6%</td>
+                                    <td>1.0%</td>
+                                    <td>3.2%</td>
+                                    <td>3.4%</td>
+                                </tr>
+                                <tr>
+                                    <td>2022</td>
+                                    <td>3.5%</td>
+                                    <td>0.9%</td>
+                                    <td>3.1%</td>
+                                    <td>3.3%</td>
+                                </tr>
+                                <tr>
+                                    <td>2023</td>
+                                    <td>3.2%</td>
+                                    <td>0.85%</td>
+                                    <td>3.0%</td>
+                                    <td>3.0%</td>
+                                </tr>
+                                <tr>
+                                    <td>2024</td>
+                                    <td>2.6%</td>
+                                    <td>0.8%</td>
+                                    <td>2.7%</td>
+                                    <td>2.3%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم المصادر الرسمية -->
+            <section class="sources-section">
+                <div class="sources-card glass-effect">
+                    <div class="sources-header">
+                        <h3>📚 المصادر الرسمية والموثقة</h3>
+                        <p>جميع البيانات مستقاة من المصادر الرسمية المعتمدة</p>
+                    </div>
+                    <div class="sources-grid">
+                        <div class="source-item verified">
+                            <div class="source-icon">✅</div>
+                            <div class="source-content">
+                                <h4>البنك المركزي المصري</h4>
+                                <p>تقرير الاستقرار المالي لمارس 2024</p>
+                                <a href="http://cbe.org.eg/ar/news-publications/news/2024/10/02/10/46/the-central-bank-of-egypt-publishes-the-financial-stability-report---march-2024#http://cbe.org.eg/ar/news-publications/news/2024/10/02/10/46/the-central-bank-of-egypt-publishes-the-financial-stability-report---march-2024#" target="_blank" class="source-link">
+                                    زيارة المصدر 🔗
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="source-item verified">
+                            <div class="source-icon">✅</div>
+                            <div class="source-content">
+                                <h4>أصول مصر</h4>
+                                <p>تراجع القروض المتعثرة إلى 2.3%</p>
+                                <a href="https://www.osoulmisrmagazine.com/403639" target="_blank" class="source-link">
+                                    زيارة المصدر 🔗
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="source-item verified">
+                            <div class="source-icon">✅</div>
+                            <div class="source-content">
+                                <h4>صندوق النقد الدولي</h4>
+                                <p>تقييم القطاع المالي المصري</p>
+                                <a href="https://www.imf.org/en/Countries/EGY" target="_blank" class="source-link">
+                                    زيارة المصدر 🔗
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="source-item verified">
+                            <div class="source-icon">✅</div>
+                            <div class="source-content">
+                                <h4>البنك الدولي</h4>
+                                <p>تقرير القطاع المصرفي المصري</p>
+                                <a href="https://www.worldbank.org/en/country/egypt" target="_blank" class="source-link">
+                                    زيارة المصدر 🔗
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="source-item verified">
+                            <div class="source-icon">✅</div>
+                            <div class="source-content">
+                                <h4>وزارة المالية المصرية</h4>
+                                <p>البيانات المالية الحكومية</p>
+                                <a href="https://www.mof.gov.eg" target="_blank" class="source-link">
+                                    زيارة المصدر 🔗
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="source-item verified">
+                            <div class="source-icon">✅</div>
+                            <div class="source-content">
+                                <h4>اتحاد بنوك مصر</h4>
+                                <p>التقرير السنوي للقطاع المصرفي</p>
+                                <a href="https://www.febanks.com" target="_blank" class="source-link">
+                                    زيارة المصدر 🔗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- التذييل المحسن -->
+    <footer class="main-footer glass-effect">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand-icon">🏦</div>
+                    <div class="brand-text">
+                        <h4>لوحة تحكم NPL المتطورة</h4>
+                        <p>القطاع المصرفي المصري</p>
+                    </div>
+                </div>
+                <div class="footer-info">
+                    <p class="developer-credit">Made by Eng / Felobater Dawoud – جميع الحقوق محفوظة © 2025</p>
+                    <p class="update-info">آخر تحديث: <span id="lastUpdate">ديسمبر 2024</span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- إشعارات التحديث -->
+    <div id="notifications" class="notifications-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
